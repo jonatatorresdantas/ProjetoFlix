@@ -1,0 +1,286 @@
+/* Estilos originais do seu site */
+body {
+    background-color: #141414;
+    color: white;
+    font-family: 'Arial', sans-serif;
+}
+
+.nome h1 {
+    color: #e50914;
+    font-weight: bold;
+    margin: 20px 0;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+.cor1 {
+    background-color: #221f1f !important;
+}
+
+.navbar-brand, .nav-link {
+    color: white !important;
+}
+
+.navbar-brand {
+    color: #e50914 !important;
+    font-weight: bold;
+}
+
+/* Estilos para funcionalidade Netflix */
+.d-none {
+    display: none !important;
+}
+
+/* Container do filme com efeito Netflix */
+.movie-card {
+    position: relative;
+    cursor: pointer;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-radius: 8px;
+    background: #222;
+    aspect-ratio: 2/3; /* Proporção típica de poster */
+}
+
+.movie-card:hover {
+    transform: scale(1.08);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+    z-index: 1000;
+}
+
+/* Imagem do poster */
+.poster-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity 0.3s ease;
+    border-radius: 8px;
+}
+
+/* Vídeo trailer */
+.trailer-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+    transition: opacity 0.3s ease;
+}
+
+/* Estado de loading */
+.loading {
+    position: relative;
+}
+
+.loading::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 40px;
+    height: 40px;
+    margin: -20px 0 0 -20px;
+    border: 3px solid #333;
+    border-top: 3px solid #e50914;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    z-index: 1001;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Informações do filme */
+.movie-info {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.9));
+    padding: 30px 15px 15px;
+    transform: translateY(100%);
+    transition: transform 0.3s ease;
+    border-radius: 0 0 8px 8px;
+}
+
+.movie-card:hover .movie-info {
+    transform: translateY(0);
+}
+
+.movie-info h5 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 5px;
+    color: white;
+}
+
+.movie-info p {
+    font-size: 0.85rem;
+    color: #ccc;
+    margin: 0;
+}
+
+/* Efeito de fade para transições */
+.fade-transition {
+    transition: opacity 0.3s ease;
+}
+
+/* Estados de erro */
+.error-state {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(51, 51, 51, 0.9);
+    color: #999;
+    font-size: 0.9rem;
+    border-radius: 8px;
+    z-index: 1002;
+}
+
+.error-state::before {
+    content: '⚠️';
+    margin-right: 8px;
+}
+
+/* Melhoria no hover das seções */
+.container h2 {
+    margin: 30px 0 20px 0;
+    font-weight: 600;
+    border-left: 4px solid #e50914;
+    padding-left: 15px;
+}
+
+/* Responsive adaptations */
+@media (max-width: 768px) {
+    .movie-card {
+        aspect-ratio: 3/4;
+    }
+    
+    .movie-card:hover {
+        transform: scale(1.03);
+    }
+    
+    .movie-info h5 {
+        font-size: 1rem;
+    }
+    
+    .movie-info p {
+        font-size: 0.8rem;
+    }
+    
+    .loading::before {
+        width: 30px;
+        height: 30px;
+        margin: -15px 0 0 -15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .movie-card {
+        aspect-ratio: 2/3;
+    }
+    
+    .movie-info {
+        padding: 20px 10px 10px;
+    }
+    
+    .movie-info h5 {
+        font-size: 0.9rem;
+    }
+    
+    .movie-info p {
+        font-size: 0.75rem;
+    }
+}
+
+/* Acessibilidade */
+@media (prefers-reduced-motion: reduce) {
+    .movie-card,
+    .poster-img,
+    .trailer-video,
+    .movie-info {
+        transition: none;
+    }
+    
+    .movie-card:hover {
+        transform: none;
+    }
+    
+    .loading::before {
+        animation: none;
+    }
+}
+
+/* Focus para navegação por teclado */
+.movie-card:focus-visible {
+    outline: 2px solid #e50914;
+    outline-offset: 2px;
+}
+
+/* Melhorias no carousel original */
+.carousel-item img {
+    max-height: 400px;
+    object-fit: cover;
+}
+
+/* Estilos adicionais para manter a compatibilidade */
+.zoom {
+    transition: transform 0.3s ease;
+}
+
+.zoom:hover {
+    transform: scale(1.05);
+}
+
+/* Loading state específico para primeira visualização */
+.preloading {
+    opacity: 0.7;
+}
+
+/* Indicador de vídeo carregado */
+.video-loaded .poster-img {
+    opacity: 1;
+}
+
+.video-loaded:hover .poster-img {
+    opacity: 0;
+}
+
+.video-loaded:hover .trailer-video {
+    opacity: 1;
+}
+
+/* Melhoria na experiência de loading */
+.movie-card.loading .poster-img {
+    opacity: 0.5;
+}
+
+/* Efeito de sobreposição durante loading */
+.loading-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1001;
+}
+
+/* Texto de loading */
+.loading-text {
+    color: white;
+    font-size: 0.8rem;
+    margin-top: 10px;
+    text-align: center;
+}
